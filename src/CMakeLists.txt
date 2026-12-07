@@ -119,7 +119,12 @@ check_symbol_exists(unvis "vis.h" HAVE_UNVIS)
 check_symbol_exists(endpwent "pwd.h" HAVE_ENDPWENT)
 check_symbol_exists(getpwuid_r "pwd.h" HAVE_GETPW_R_POSIX)
 check_symbol_exists(isascii "ctype.h" HAVE_ISASCII)
+# secure_getenv() is a GNU extension.  Without it and without issetugid(),
+# el.c assumes a setuid process and el_source(el, NULL) ignores ~/.editrc
+set(CMAKE_REQUIRED_DEFINITIONS -D_GNU_SOURCE)
 check_symbol_exists(secure_getenv "stdlib.h" HAVE_SECURE_GETENV)
+unset(CMAKE_REQUIRED_DEFINITIONS)
+check_symbol_exists(issetugid "unistd.h" HAVE_ISSETUGID)
 check_symbol_exists(wcsdup "wchar.h" HAVE_WCSDUP)
 check_symbol_exists(wcwidth "wchar.h" HAVE_WCWIDTH)
 
